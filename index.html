@@ -12,7 +12,6 @@
 html{scroll-behavior:smooth}
 body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:72px}
 .wrap{max-width:560px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 0 1px var(--line)}
-.top{padding:22px 20px 14px;border-bottom:1px solid var(--line)}
 .top small{font:600 11px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
 h1{font-size:25px;line-height:1.2;margin-top:8px;font-weight:700}
 .price{display:flex;align-items:baseline;gap:10px;margin-top:12px;font-family:system-ui,sans-serif}.price s{color:#a33;font-size:14px}.price b{font-size:24px;color:var(--acc)}.price span{font-size:12px;background:var(--acc);color:#fff;padding:2px 7px}
@@ -20,6 +19,19 @@ h1{font-size:25px;line-height:1.2;margin-top:8px;font-weight:700}
 .gal{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
 .gal img{flex:0 0 100%;height:auto;scroll-snap-align:start;width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.top{padding:18px 20px 14px;border-bottom:0}
+.pick{padding:4px 20px 22px;border-bottom:1px solid var(--line)}
+.lab{font:13px system-ui,sans-serif;color:var(--mut);margin-bottom:8px}.lab b{color:var(--ink)}.gd{float:right;color:var(--acc);font-size:12px}
+.tile{background:none;border:0;cursor:pointer;font-family:inherit}
+.tile .ph{border:2px solid var(--line)}
+.tile.on .ph{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.tile.on em{color:var(--acc)}
+.szs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sz{font:600 15px system-ui,sans-serif;padding:12px 0;background:#fff;border:2px solid var(--line);color:var(--ink);cursor:pointer}
+.sz.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.err{font:13px system-ui,sans-serif;color:#a33;margin-top:10px}
+.go{display:block;width:100%;margin-top:16px;background:var(--acc);color:#fff;border:0;font:700 16px system-ui,sans-serif;padding:15px;letter-spacing:.02em;cursor:pointer}
+.bar button{display:block;width:100%;max-width:528px;margin:0 auto;background:var(--acc);color:#fff;border:0;font:700 15px system-ui,sans-serif;padding:14px;letter-spacing:.02em;cursor:pointer}
 .hint{font:12px system-ui,sans-serif;color:var(--mut);text-align:center;padding:8px 0 2px}
 h2{font-size:19px;padding:26px 20px 10px;font-weight:700}
 h2 span{display:block;font:12px system-ui,sans-serif;color:var(--mut);font-weight:400;margin-top:2px}
@@ -53,12 +65,6 @@ th{background:var(--acc);color:#fff;font-weight:600;font-size:12px}
 </head>
 <body>
 <div class="wrap">
-<header class="top">
-<small>Koleksi Jubah Pria</small>
-<h1>Jubah Kemeja Slimfit KM33</h1>
-<p>Perpaduan kerah kemeja dan potongan slimfit untuk tampilan rapi di setiap kesempatan.</p>
-<div class="price"><s>Rp350.000</s><b>Rp244.000</b><span>Diskon 30%</span></div>
-</header>
 
 <div class="gal" id="gal">
 <img src="images/jubah-01.webp" alt="Jubah KM33 warna Cream" width="800" height="800" fetchpriority="high">
@@ -68,14 +74,20 @@ th{background:var(--acc);color:#fff;font-weight:600;font-size:12px}
 <img src="images/jubah-10.webp" alt="Jubah KM33 dipakai" width="800" height="800" loading="lazy">
 </div>
 <p class="hint">Geser untuk melihat foto lainnya</p>
+<header class="top">
+<h1 style="margin-top:0">Jubah Kemeja Slimfit KM33</h1>
+<p>Perpaduan kerah kemeja dan potongan slimfit untuk tampilan rapi di setiap kesempatan.</p>
+<div class="price"><s>Rp350.000</s><b>Rp244.000</b><span>Diskon 30%</span></div>
+</header>
+<section class="pick" id="pilih">
+<div class="lab">Warna: <b id="cn">belum dipilih</b></div>
+<div class="tiles"><button type="button" class="tile" data-c="Cream" data-i="0"><span class="ph"><img src="images/jubah-01.webp" alt="Cream" loading="lazy"></span><em>Cream</em></button><button type="button" class="tile" data-c="Abu-abu" data-i="1"><span class="ph"><img src="images/jubah-02.webp" alt="Abu-abu" loading="lazy"></span><em>Abu-abu</em></button><button type="button" class="tile" data-c="Putih" data-i="2"><span class="ph"><img src="images/jubah-03.webp" alt="Putih" loading="lazy"></span><em>Putih</em></button><button type="button" class="tile" data-c="Hitam" data-i="3"><span class="ph"><img src="images/jubah-04.webp" alt="Hitam" loading="lazy"></span><em>Hitam</em></button></div>
+<div class="lab" style="margin-top:16px">Ukuran: <b id="sn">belum dipilih</b> <a href="#ukuran" class="gd">Panduan ukuran</a></div>
+<div class="szs"><button type="button" class="sz" data-s="M">M</button><button type="button" class="sz" data-s="L">L</button><button type="button" class="sz" data-s="XL">XL</button><button type="button" class="sz" data-s="XXL">XXL</button></div>
+<p class="err" id="err" hidden></p>
+<button type="button" class="go" id="go">Pesan Sekarang</button>
+</section>
 
-<h2>4 Pilihan Warna<span>Pilih warna dan ukuran di form pemesanan</span></h2>
-<div class="tiles">
-<a class="tile" href="#order"><span class="ph"><img src="images/jubah-01.webp" alt="Cream" loading="lazy"></span><em>Cream</em></a>
-<a class="tile" href="#order"><span class="ph"><img src="images/jubah-02.webp" alt="Abu-abu" loading="lazy"></span><em>Abu-abu</em></a>
-<a class="tile" href="#order"><span class="ph"><img src="images/jubah-03.webp" alt="Putih" loading="lazy"></span><em>Putih</em></a>
-<a class="tile" href="#order"><span class="ph"><img src="images/jubah-04.webp" alt="Hitam" loading="lazy"></span><em>Hitam</em></a>
-</div>
 
 <h2>Detail Produk</h2>
 <figure class="pic"><img src="images/jubah-05.webp" alt="Kerah kemeja dan kancing" width="800" height="800" loading="lazy"><figcaption><b>Kerah kemeja berdiri</b>Kancing depan rapi, tampilan formal tanpa terlihat kaku.</figcaption></figure>
@@ -85,7 +97,7 @@ th{background:var(--acc);color:#fff;font-weight:600;font-size:12px}
 <figure class="pic"><img src="images/jubah-09.webp" alt="Semua warna" width="800" height="800" loading="lazy"><figcaption><b>Satu model, empat warna</b>Cream, Abu-abu, Putih, dan Hitam.</figcaption></figure>
 
 <h2>Tabel Ukuran<span>Tentukan ukuran berdasarkan tabel ini</span></h2>
-<table>
+<table id="ukuran">
 <tr><th>Size</th><th>Panjang<br>Jubah</th><th>Lingkar<br>Dada</th><th>Panjang<br>Tangan</th><th>Lingkar<br>Bawah</th><th>Berat<br>Badan</th><th>Tinggi</th></tr>
 <tr><td><b>M</b></td><td>131</td><td>110</td><td>57</td><td>145</td><td>55-60 kg</td><td>160-163</td></tr>
 <tr><td><b>L</b></td><td>133,5</td><td>113</td><td>58</td><td>146</td><td>61-70 kg</td><td>163-167</td></tr>
@@ -102,11 +114,51 @@ th{background:var(--acc);color:#fff;font-weight:600;font-size:12px}
 </div>
 </div>
 
-<div class="bar" id="bar"><a href="#order">Pesan Sekarang</a></div>
+<div class="bar" id="bar"><button type="button" id="go2">Pesan Sekarang</button></div>
 <script>
 document.querySelectorAll('img').forEach(function(i){i.addEventListener('error',function(){i.classList.add('bad')})});
 (function(){var o=document.getElementById('order'),b=document.getElementById('bar');if(!('IntersectionObserver'in window))return;new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting)},{threshold:.05}).observe(o)})();
 
+
+(function(){
+var col='',sz='',gal=document.getElementById('gal');
+function $(q){return document.querySelector(q)}
+function upd(){$('#cn').textContent=col||'belum dipilih';$('#sn').textContent=sz||'belum dipilih'}
+document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){
+ col=t.dataset.c;document.querySelectorAll('.tile').forEach(function(x){x.classList.toggle('on',x===t)});upd();$('#err').hidden=true;
+ gal.scrollTo({left:gal.clientWidth*(+t.dataset.i),behavior:'smooth'});});});
+document.querySelectorAll('.sz').forEach(function(t){t.addEventListener('click',function(){
+ sz=t.dataset.s;document.querySelectorAll('.sz').forEach(function(x){x.classList.toggle('on',x===t)});upd();$('#err').hidden=true;});});
+function fill(){
+ var f=$('.ooef form');if(!f)return false;
+ var sel=f.querySelector('.oo-variation-select');if(!sel)return false;
+ var want=col+' - '+sz,val=null;
+ [].forEach.call(sel.options,function(o){if(o.text.trim()===want)val=o.value});
+ if(val===null)return false;
+ var rows=f.querySelectorAll('.oo-variation-remove-row');
+ for(var i=rows.length-1;i>0;i--){rows[i].click();}
+ sel=f.querySelector('.oo-variation-select');
+ sel.value=val;
+ var $j=window.jQuery||window.$;
+ if($j&&$j.fn&&$j.fn.select2){try{$j(sel).val(val).trigger('change')}catch(e){}}
+ sel.dispatchEvent(new Event('change',{bubbles:true}));
+ setTimeout(function(){
+  var q=f.querySelector('.oo-combination'),m=f.querySelector('.oo-variation-qty-minus'),p=f.querySelector('.oo-variation-qty-plus');
+  if(!q||!p)return;
+  var g=0;while((+q.value)>0&&g++<20)m.click();
+  p.click();
+ },150);
+ return true;
+}
+function go(){
+ if(!col||!sz){var e=$('#err');e.textContent=!col&&!sz?'Pilih warna dan ukuran dulu.':(!col?'Pilih warna dulu.':'Pilih ukuran dulu.');e.hidden=false;
+  $('#pilih').scrollIntoView({behavior:'smooth',block:'center'});return;}
+ var ok=fill();
+ $('#order').scrollIntoView({behavior:'smooth'});
+ if(!ok){setTimeout(fill,600)}
+}
+$('#go').addEventListener('click',go);$('#go2').addEventListener('click',go);
+})();
 </script>
 </body>
 </html>
